@@ -116,10 +116,12 @@ Fixed seeds (42 / 777); `./run_all.sh` regenerates every number and figure; vers
 ## 7. Assumptions
 Plain-text English resumes; skills expressed with known tools or literal strings in the JD; "years of experience" from the resume is trusted; the current date is fixed in `parsing.py` (`TODAY`) for "Present" in date ranges - update it when re-running later.
 
-## 8. Known issues you should expect in the interview
-* The real `model.joblib` was trained on all main data after evaluation; metrics come from the train-only fit (standard practice, but say so).
-* PDF extraction (pdfplumber/pypdf) works for text PDFs only; two-column or scanned PDFs may parse badly (no OCR).
-* The Streamlit UI was written but **only the underlying `predict()` was executed in the development environment**; run `streamlit run app.py` yourself before submitting and fix anything that breaks.
+
+## 8. Known issues
+* The shipped `model.joblib` was trained on all main data after evaluation; the reported metrics come from the train-only fit.
+* PDF extraction works for text-based PDFs only (no OCR for scanned resumes).
+* On Windows, `run_all.sh` needs Git Bash; alternatively run the `python -m ...` commands inside it one by one. If `pip install` tries to compile matplotlib, use `pip install --only-binary :all: matplotlib seaborn`.
+* The UI was tested manually with a real resume PDF against two job descriptions (one strong match, one weak match) and behaved as expected.
 
 ## 9. Limitations (top three; details in CRITICAL_THINKING.md Q6)
 1. **Synthetic labels / circularity** - the model recovers our own rule; real recruiters may disagree. Performance on CampusPe's confidential data may be lower.
