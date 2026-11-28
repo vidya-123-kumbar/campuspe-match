@@ -135,3 +135,6 @@ and set up the project, ran the app, and tested it with my own resume and
 different job descriptions to check the results. I reviewed the code and can
 explain how it works. All numbers in this README come from running the
 included scripts.
+
+**Live demo:**
+ https://campuspe-match-cwyjcvythyx8ncmxn4sxpc.streamlit.app/
